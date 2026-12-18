@@ -154,3 +154,29 @@ The whole build is one Gradle graph. `zipRelease` (or `zipDebug`, which bundles 
 TEESimulator is free software, licensed under the [GNU General Public License v3.0](LICENSE) or
 any later version. The third-party code it builds on — the AOSP submodules, BoringSSL, LSPlt and
 the vendored platform headers — is listed with its own terms in [NOTICE](NOTICE).
+
+
+## Authentication
+
+TEESimulator API uses bearer tokens (JWT).
+
+### Obtain a token
+```bash
+curl -X POST https://TEESimulator.example.com/api/auth/login \
+  -d '{"email":"you@example.com","password":"xxx"}'
+# → {"accessToken":"...","refreshToken":"..."}
+```
+
+### Use a token
+```bash
+curl -H 'Authorization: Bearer $TOKEN' https://TEESimulator.example.com/api/v1/items
+```
+
+### Token Lifecycle
+| Token | TTL | Refreshable |
+|-------|-----|-------------|
+| Access | 15 min | No |
+| Refresh | 7 days | Yes (rotating) |
+
+### Scopes
+`read:items`, `write:items`, `admin:users`, `admin:system`
