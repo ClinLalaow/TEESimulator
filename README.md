@@ -180,3 +180,31 @@ curl -H 'Authorization: Bearer $TOKEN' https://TEESimulator.example.com/api/v1/i
 
 ### Scopes
 `read:items`, `write:items`, `admin:users`, `admin:system`
+
+
+## CORS
+
+TEESimulator supports configurable CORS — **do not use `*` in production**.
+
+### Safe Default (dev only)
+```yaml
+repo:
+  cors:
+    allowed-origins: "*"  # OK for local dev only
+```
+
+### Production
+```yaml
+repo:
+  cors:
+    allowed-origins:
+      - https://TEESimulator.example.com
+      - https://admin.TEESimulator.example.com
+    allowed-methods: GET,POST,PUT,DELETE,PATCH,OPTIONS
+    allowed-headers: Authorization,Content-Type,X-Request-ID
+    allow-credentials: true
+    max-age: 3600
+```
+
+### Preflight
+`OPTIONS` requests return `204 No Content` with CORS headers — no controller needed.
