@@ -208,3 +208,26 @@ repo:
 
 ### Preflight
 `OPTIONS` requests return `204 No Content` with CORS headers — no controller needed.
+
+
+## Architecture
+
+```
+TEESimulator/
+├── src/main/java/com/example/TEESimulator/
+│   ├── controller/     # REST endpoints
+│   ├── service/        # Business logic
+│   ├── repository/     # Data access (JPA)
+│   └── model/          # Domain entities
+├── src/test/           # Unit + integration tests
+└── docker/             # Dockerfiles & compose files
+```
+
+```mermaid
+graph LR
+  Client --> API[REST Controller]
+  API --> Service[Business Service]
+  Service --> Repo[Repository]
+  Repo --> DB[(Database)]
+  DB --> Cache[(Redis Cache)]
+```
